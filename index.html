@@ -1,125 +1,266 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RichyKe Hub</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            color: #222;
-            background: #fff;
-            line-height: 1.7;
-        }
-        header {
-            padding: 20px 8%;
-            border-bottom: 1px solid #eee;
-        }
-        header h2 { margin: 0; }
-        main {
-            max-width: 850px;
-            margin: 55px auto;
-            padding: 0 22px;
-        }
-        .intro { text-align: center; margin-bottom: 40px; }
-        .intro h1 { font-size: 38px; margin-bottom: 8px; }
-        .intro p, .muted { color: #666; }
-        section {
-            border: 1px solid #eee;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 24px;
-        }
-        section h2 { margin-top: 0; }
-        .download-button {
-            display: inline-block;
-            background: #171717;
-            color: white;
-            padding: 13px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin-top: 10px;
-        }
-        .download-button:hover { background: #444; }
-        a { color: #222; }
-        code {
-            background: #f3f3f3;
-            padding: 3px 6px;
-            border-radius: 4px;
-            overflow-wrap: anywhere;
-        }
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-            border-top: 1px solid #eee;
-            margin-top: 55px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="Meet RichyKe Bot, your AI coding assistant. Download for Windows and get started with AI-powered coding and automation.">
+  <title>RichyKe Hub | Build smarter with AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d1c;
+      --panel: #101a31;
+      --panel-soft: #121f3b;
+      --text: #f4f7ff;
+      --muted: #aab6d0;
+      --blue: #55a7ff;
+      --cyan: #53e0e8;
+      --purple: #9b7bff;
+      --line: rgba(160,185,255,.15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 7%, rgba(104,75,220,.19), transparent 34rem),
+        radial-gradient(ellipse at 8% 38%, rgba(27,137,214,.12), transparent 32rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,13,28,.82); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: white; font-size: 20px; background: linear-gradient(135deg,var(--blue),var(--purple));
+      box-shadow: 0 0 28px rgba(94,126,255,.35);
+    }
+    .brand span:last-child { font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      text-decoration: none; font-weight: 750; border-radius: 12px; transition: .2s ease;
+    }
+    .nav-cta { padding: 10px 16px; background: rgba(85,167,255,.13); border: 1px solid rgba(85,167,255,.35); color: #dceeff !important; }
+    .button { padding: 14px 21px; color: #07101e; background: linear-gradient(100deg,var(--cyan),#83baff 55%,#b6a0ff); box-shadow: 0 10px 35px rgba(75,158,255,.22); }
+    .button:hover, .nav-cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button.secondary { color: var(--text); background: rgba(255,255,255,.045); border: 1px solid var(--line); box-shadow: none; }
+    .hero { padding: 88px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 42px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: #a9dfff; font-size: 12px;
+      font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+      padding: 8px 12px; border: 1px solid rgba(83,224,232,.25); border-radius: 999px;
+      background: rgba(83,224,232,.07);
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    h1 { font-size: clamp(42px,6vw,68px); line-height: 1.06; letter-spacing: -.055em; margin: 22px 0 20px; }
+    .gradient-text { background: linear-gradient(95deg,#70dff2,#77aaff 48%,#b59aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); font-size: 18px; max-width: 570px; margin: 0 0 29px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .micro { margin-top: 17px; color: #8291af; font-size: 12px; }
+    .visual { min-height: 390px; position: relative; display: grid; place-items: center; }
+    .orb {
+      position: absolute; width: 330px; height: 330px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%,rgba(92,220,255,.3),rgba(109,91,255,.15) 45%,transparent 70%);
+      filter: blur(5px);
+    }
+    .ai-card {
+      position: relative; width: min(100%,420px); padding: 24px; border: 1px solid rgba(151,181,255,.25);
+      border-radius: 25px; background: linear-gradient(145deg,rgba(24,39,72,.92),rgba(13,21,42,.94));
+      box-shadow: 0 30px 90px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.08);
+      transform: rotate(2deg);
+    }
+    .window-top { display: flex; justify-content: space-between; align-items: center; color: #aab8d5; font-size: 12px; }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: #7083a9; }
+    .robot { width: 190px; height: 190px; margin: 22px auto 15px; display: block; filter: drop-shadow(0 0 25px rgba(83,180,255,.3)); }
+    .status { display: flex; align-items: center; justify-content: center; gap: 8px; color: #9fe9e6; font-size: 13px; }
+    .code-lines { margin-top: 22px; padding: 15px; border-radius: 13px; background: rgba(3,9,22,.65); color: #a9bddf; font: 12px/1.9 ui-monospace,monospace; }
+    .code-lines .blue { color: #75c9ff; } .code-lines .purple { color: #c1a5ff; } .code-lines .green { color: #83e3c1; }
+    .float-tag { position: absolute; padding: 10px 14px; border-radius: 12px; background: #172747; border: 1px solid var(--line); color: #dbe9ff; font-size: 12px; box-shadow: 0 12px 35px #0006; }
+    .tag-one { left: -4px; top: 65px; } .tag-two { right: -4px; bottom: 63px; }
+    .section { padding: 65px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 34px; }
+    .section-head h2 { font-size: clamp(28px,4vw,40px); letter-spacing: -.035em; margin: 10px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .feature, .panel {
+      border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg,rgba(20,33,61,.82),rgba(13,22,42,.82));
+    }
+    .feature { padding: 25px; }
+    .feature-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; font-size: 21px; background: linear-gradient(135deg,rgba(83,224,232,.17),rgba(155,123,255,.2)); border: 1px solid var(--line); }
+    .feature h3 { margin: 17px 0 7px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .download-panel { padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .download-panel h2 { margin: 0 0 7px; font-size: 28px; }
+    .download-panel p { margin: 0; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; counter-reset: step; }
+    .step { padding: 21px; display: flex; gap: 15px; align-items: flex-start; }
+    .step-num { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: #c6eaff; background: rgba(85,167,255,.14); border: 1px solid rgba(85,167,255,.25); font-weight: 800; }
+    .step p { color: var(--muted); margin: 0; font-size: 14px; }
+    .step strong { color: var(--text); }
+    code { color: #b9dcff; background: rgba(85,167,255,.1); border: 1px solid rgba(85,167,255,.15); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+    .example { margin-top: 18px; padding: 16px 18px; border-radius: 13px; border: 1px solid rgba(83,224,232,.2); background: rgba(83,224,232,.055); color: #c8f3f1; font: 13px/1.7 ui-monospace,monospace; overflow-wrap: anywhere; }
+    .help { text-align: center; padding: 34px; }
+    .help p { color: var(--muted); }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .contact-links a { text-decoration: none; padding: 10px 15px; border: 1px solid var(--line); border-radius: 10px; color: #d7e7ff; background: rgba(255,255,255,.035); }
+    footer { margin-top: 45px; border-top: 1px solid var(--line); padding: 27px 0; color: #8190ac; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero { padding: 62px 0 45px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 15px; }
+      .visual { min-height: 350px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px,1120px); }
+      .nav { min-height: 66px; }
+      .brand span:last-child { font-size: 15px; }
+      h1 { font-size: 43px; }
+      .hero-copy { font-size: 16px; }
+      .visual { min-height: 320px; }
+      .ai-card { padding: 17px; }
+      .robot { width: 155px; height: 155px; }
+      .tag-one { left: -3px; top: 35px; } .tag-two { right: -3px; bottom: 30px; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .section { padding: 48px 0; }
+      .download-panel { padding: 24px; align-items: flex-start; flex-direction: column; }
+      .download-panel .button { width: 100%; }
+      .help { padding: 25px 17px; }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-    <h2>RichyKe Hub</h2>
-</header>
-
-<main>
-    <div class="intro">
-        <h1>Welcome to RichyKe Hub</h1>
-        <p>Your destination for downloads, resources and setup instructions.</p>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="RichyKe Hub home"><span class="brand-mark">✳</span><span>RICHYKE HUB</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#setup">Getting started</a>
+        <a href="#support">Support</a>
+        <a class="nav-cta" href="#download">Get RichyKe Bot ↗</a>
+      </nav>
     </div>
+  </header>
 
-    <section>
-        <h2>Download RichyKe Bot</h2>
-        <p>Download the RichyKe Bot Windows application using the button below.</p>
-        <a class="download-button" href="https://github.com/simonrichy719-prog/RichyKe-FileShare-Storage/releases/download/fileshare-4e3da85153c14c29bce04c2a9a04c8d8/RichyKeBot-Windows.zip">
-            Download RichyKe Bot
-        </a>
-        <p class="muted">Download the ZIP file, extract it, then open RichyKeBot.exe from the extracted folder.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> AI-POWERED CODING ASSISTANT</div>
+          <h1>Turn ideas into code with <span class="gradient-text">RichyKe Bot.</span></h1>
+          <p class="hero-copy">Meet your AI coding companion. Describe what you want to build, review its proposed changes, and let RichyKe Bot help bring your projects to life—one step at a time.</p>
+          <div class="actions">
+            <a class="button" href="#download">↓ &nbsp; Download for Windows</a>
+            <a class="button secondary" href="#features">Explore features&nbsp; →</a>
+          </div>
+          <div class="micro">Windows desktop app · Gemini-powered · You stay in control</div>
+        </div>
+        <div class="visual" aria-label="Illustration of an AI robot and coding interface">
+          <div class="orb"></div>
+          <div class="float-tag tag-one">✦ AI assistance</div>
+          <div class="float-tag tag-two">⌘ Human-approved edits</div>
+          <div class="ai-card">
+            <div class="window-top"><span>RICHYKE BOT / AI WORKSPACE</span><span class="dots"><i></i><i></i><i></i></span></div>
+            <svg class="robot" viewBox="0 0 220 220" role="img" aria-label="Friendly futuristic robot illustration">
+              <defs>
+                <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83eff2"/><stop offset=".48" stop-color="#6caeff"/><stop offset="1" stop-color="#a58aff"/></linearGradient>
+                <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3159"/><stop offset="1" stop-color="#10182f"/></linearGradient>
+                <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="M110 19v22" stroke="#80dfff" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="14" r="8" fill="#7ce7f4" filter="url(#glow)"/>
+              <rect x="47" y="48" width="126" height="111" rx="35" fill="url(#body)" />
+              <rect x="58" y="60" width="104" height="86" rx="27" fill="url(#face)" stroke="#b4d7ff" stroke-opacity=".6" stroke-width="2"/>
+              <ellipse cx="87" cy="99" rx="9" ry="13" fill="#6de8f4" filter="url(#glow)"/><ellipse cx="133" cy="99" rx="9" ry="13" fill="#9c91ff" filter="url(#glow)"/>
+              <path d="M91 121q19 16 38 0" fill="none" stroke="#91e8ef" stroke-width="4" stroke-linecap="round"/>
+              <rect x="29" y="83" width="19" height="45" rx="9" fill="#70c9ed"/><rect x="172" y="83" width="19" height="45" rx="9" fill="#a18aff"/>
+              <rect x="75" y="157" width="70" height="31" rx="13" fill="url(#body)"/>
+              <path d="M85 187v13m50-13v13" stroke="#8db9ff" stroke-width="10" stroke-linecap="round"/>
+              <path d="M33 45l-9-9m163 9 9-9M20 157l-9 5m189-5 9 5" stroke="#65c9ed" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </svg>
+            <div class="status"><span class="pulse"></span> Ready to help you build</div>
+            <div class="code-lines"><span class="purple">const</span> <span class="blue">yourIdea</span> = <span class="green">"something amazing"</span>;<br><span class="purple">await</span> richykeBot.build(yourIdea);<br><span class="green">// Review. Approve. Create.</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>How to Set Up RichyKe Bot</h2>
-        <ol>
-            <li>Download RichyKe Bot using the download button above.</li>
-            <li>Right-click the downloaded ZIP file and select <strong>Extract All</strong>.</li>
-            <li>Open the extracted <code>RichyKeBot</code> folder and double-click <code>RichyKeBot.exe</code>.</li>
-            <li>Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> to create your Gemini API key. Copy the key.</li>
-            <li>Open RichyKe Bot settings and paste your Gemini API key into the API key field. Save your settings.</li>
-            <li>Select the project folder where you want RichyKe Bot to work.</li>
-            <li>Find the typing speed setting and adjust it to your preferred speed. Click <strong>Apply Speed</strong> to save the setting.</li>
-            <li>Go to the chat box and enter an instruction. For example:</li>
-        </ol>
-
-        <p><code>Create a file named website.html and write a login page code.</code></p>
-
-        <ol start="7">
-            <li>Send your instruction.</li>
-            <li>Review the proposed changes and click <strong>Approve</strong> to allow RichyKe Bot to proceed.</li>
-        </ol>
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">YOUR CREATIVE WORKFLOW</div>
+          <h2>More than code suggestions.</h2>
+          <p>Tools that help you understand your project, plan changes and work with confidence.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">✧</div><h3>AI project assistance</h3><p>Ask questions about your project and get AI-powered guidance as you build.</p></article>
+          <article class="feature"><div class="feature-icon">⌘</div><h3>Understand your code</h3><p>Study project files and inspect code to better understand how things work.</p></article>
+          <article class="feature"><div class="feature-icon">⚙</div><h3>Plan your changes</h3><p>Turn instructions into implementation plans before changes are applied.</p></article>
+          <article class="feature"><div class="feature-icon">✓</div><h3>You stay in control</h3><p>Review proposed changes and approve them before RichyKe Bot proceeds.</p></article>
+          <article class="feature"><div class="feature-icon">⌨</div><h3>Human-paced typing</h3><p>Adjust the typing speed to suit your preferred coding workflow.</p></article>
+          <article class="feature"><div class="feature-icon">✦</div><h3>Gemini-powered AI</h3><p>Connect your Gemini API key and bring AI assistance into your desktop workflow.</p></article>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>Need Assistance?</h2>
-        <p>If you need help setting up or using RichyKe Bot, contact us:</p>
-        <p><strong>WhatsApp:</strong>
-            <a href="https://wa.me/254115774288">+254 115 774 288</a>
-        </p>
-        <p><strong>Email:</strong>
-            <a href="mailto:richysimon719@gmail.com">richysimon719@gmail.com</a>
-        </p>
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="panel download-panel">
+          <div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Start building with RichyKe Bot.</h2><p>Download the Windows app, extract the ZIP file and launch RichyKeBot.exe.</p></div>
+          <a class="button" href="https://github.com/simonrichy719-prog/RichyKe-FileShare-Storage/releases/download/fileshare-4e3da85153c14c29bce04c2a9a04c8d8/RichyKeBot-Windows.zip">↓ &nbsp; Download RichyKe Bot</a>
+        </div>
+      </div>
     </section>
-</main>
 
-<footer>
-    &copy; 2026 RichyKe Hub. All rights reserved.
-</footer>
+    <section class="section" id="setup">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">QUICK START</div><h2>Up and running in a few steps.</h2><p>Follow this guide to prepare RichyKe Bot for your first project.</p></div>
+        <div class="steps">
+          <div class="panel step"><span class="step-num">1</span><p><strong>Download the app.</strong><br>Download RichyKe Bot using the button above.</p></div>
+          <div class="panel step"><span class="step-num">2</span><p><strong>Extract the ZIP.</strong><br>Right-click the downloaded ZIP file and select <strong>Extract All</strong>.</p></div>
+          <div class="panel step"><span class="step-num">3</span><p><strong>Launch RichyKe Bot.</strong><br>Open the extracted <code>RichyKeBot</code> folder and double-click <code>RichyKeBot.exe</code>.</p></div>
+          <div class="panel step"><span class="step-num">4</span><p><strong>Get your Gemini API key.</strong><br>Visit <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> to create your key, then copy it.</p></div>
+          <div class="panel step"><span class="step-num">5</span><p><strong>Connect your AI.</strong><br>Open RichyKe Bot settings, paste your Gemini API key into the API key field and save your settings.</p></div>
+          <div class="panel step"><span class="step-num">6</span><p><strong>Choose your project.</strong><br>Select the project folder where you want RichyKe Bot to work.</p></div>
+          <div class="panel step"><span class="step-num">7</span><p><strong>Set your typing speed.</strong><br>Find the typing speed setting, adjust it to your preference and click <strong>Apply Speed</strong>.</p></div>
+          <div class="panel step"><span class="step-num">8</span><p><strong>Give it an instruction.</strong><br>Enter a task in the chat box and send your instruction.</p></div>
+          <div class="panel step"><span class="step-num">9</span><p><strong>Review and approve.</strong><br>Review the proposed changes and click <strong>Approve</strong> to allow RichyKe Bot to proceed.</p></div>
+        </div>
+        <div class="example">Example instruction: "Create a file named website.html and write a login page code."</div>
+      </div>
+    </section>
 
+    <section class="section" id="support">
+      <div class="wrap">
+        <div class="panel help">
+          <div class="eyebrow">WE'RE HERE TO HELP</div>
+          <h2>Need a hand getting started?</h2>
+          <p>If you need help setting up or using RichyKe Bot, get in touch.</p>
+          <div class="contact-links">
+            <a href="https://wa.me/254115774288">WhatsApp: +254 115 774 288</a>
+            <a href="mailto:richysimon719@gmail.com">Email: richysimon719@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 RichyKe Hub. All rights reserved.</span><span>Built for ideas that deserve to become reality. ✦</span></div></footer>
 </body>
 </html>
-
-
-
-
